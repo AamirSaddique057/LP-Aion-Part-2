@@ -63,6 +63,10 @@ header nav .logo img {
     object-fit: contain;
     display: block;
 }
+header .nav-right {
+    display: flex;
+    gap: 20px;
+}
 header .nav-right .cart-icon {
     position: relative;
 }
@@ -85,6 +89,19 @@ header nav ul.nav-links {
 header nav ul li {
     list-style: none;
 }
+header nav ul li .arrow {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid #ffffff;
+  border-bottom: 1.8px solid #ffffff;
+  transform: rotate(45deg) translateY(-50%);;
+}
+/* Hover: arrow rotate upar ── */
+header nav ul li:hover .arrow {
+    transform: rotate(225deg);
+    margin-bottom: -2px;
+}
 header nav ul li a {
     text-decoration: none;
     font-family: 'switzer';
@@ -93,6 +110,127 @@ header nav ul li a {
     font-weight: 500;
     line-height: 24px;
     color: #ffffff;
+}
+/* ************* */
+/*   Header Mega Menu   */
+/* ************* */
+header nav ul li .mega-menu {
+    background: rgba(120, 120, 120, 0.5);
+    display: flex;
+    gap: 10px;
+    border: 1px solid gray;
+    border-radius: 20px;
+    padding: 20px;
+    width: 100%;
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translate(-50%, 10%);
+
+    opacity:0;
+    visibility:hidden;
+    transition:0.4s cubic-bezier(.77,0,.18,1);
+}
+header nav ul li:hover .mega-menu {
+    opacity:1;
+    visibility:visible;
+    transform:translateX(-50%) translateY(0);
+}
+header nav ul li .mega-menu div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 33%;
+}
+header nav ul li .mega-menu div h4 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: aliceblue;
+    margin-bottom: 10px;
+}
+header nav ul li .mega-menu div a {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgb(252, 254, 255);
+}
+
+/* ************* */
+/*   Sidebar menu   */
+/* ************* */
+
+
+/* hamburger */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+.hamburger span {
+    width: 30px;
+    height: 4px;
+    background-color: #ffffff;
+    transition: 0.3s;
+}
+/* sidebar menu */
+.sidebar-menu {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 350px;
+    height: 100vh;
+    background-color:rgba(120, 120, 120, 0.5);
+    padding: 150px 30px;
+
+    transform: translateX(-100%);
+    transition: transform 0.4s ease-in-out;
+    z-index: 999;
+}
+input#menu-toggle {
+    display: none;
+}
+input#menu-toggle:checked ~ .sidebar-menu {
+    transform: translateX(0);
+}
+input#menu-toggle:checked ~ .overlay {
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    background-color: rgba(3, 2, 2, 0.9);
+    z-index: 1;
+}
+/* close hamburger icon */
+
+#menu-toggle:checked + header .hamburger span:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 0px);
+}     
+#menu-toggle:checked + header .hamburger span:nth-child(2) {
+    display: none;
+}
+#menu-toggle:checked + header .hamburger span:nth-child(3) {
+    transform: rotate(-41deg) translate(7px, 0px);
+} 
+.sidebar-menu ul li {
+    list-style: none;
+    padding: 10px 5px;
+}
+
+.sidebar-menu ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+.sidebar-menu .profile {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: #c56fce;
 }
 /* ************* */
 /*   Hero Section   */
@@ -159,7 +297,7 @@ section.hero .hero-content .hero-buttons a {
 /* ************* */
 .image-content {
     background: #000000;
-    padding: clamp(50px, 10vw, 144px) clamp(40px, 12vw, 162px);
+    padding: clamp(50px, 10vw, 144px) clamp(40px, 8.9vw, 162px);
 }
 .image-content .image-content-1 {
     display: flex;
@@ -394,6 +532,9 @@ section.nonstop-resistance .feature-banner span {
 .client-say-about-us {
     background-color: #000000;
 }
+.client-say-about-us input {
+    display: none;
+}
 .client-say-about-us .section-label {
     width: min(790px, 100%);
     padding: clamp(40px, 7vw, 130px) clamp(20px, 9vw, 160px) clamp(40px, 5vw, 83px) clamp(20px, 9vw, 160px);
@@ -422,12 +563,9 @@ section.nonstop-resistance .feature-banner span {
 }
 /* Testimonial */
 /* ── WRAPPER: full width, no margin left ── */
-.client-say-about-us input {
-    display: none;
-}
 .testimonials{
-  width:90%;
-  /* background:#1c1c1c; */
+  width:100%;
+  background:#000;
   overflow:hidden;
   position:relative;
 }
@@ -437,7 +575,7 @@ section.nonstop-resistance .feature-banner span {
   display:none;
   grid-template-columns:58% 42%;
   min-height:320px;
-  width:100%;
+  width:90%;
   animation:fadeIn .4s ease both;
 }
 
@@ -450,18 +588,19 @@ section.nonstop-resistance .feature-banner span {
 #r2:checked ~ .testimonials .slide-2,
 #r3:checked ~ .testimonials .slide-3,
 #r4:checked ~ .testimonials .slide-4,
-#r5:checked ~ .testimonials .slide-5{
-    display:grid;
-}
+#r5:checked ~ .testimonials .slide-5,
+#r6:checked ~ .testimonials .slide-6{display:grid;}
 
 /* ── IMAGE STRIP: flush left, no gap, no padding ── */
-.testimonials .imgs{
+.testimonials .imgs {
   display:flex;
   gap:4px;
   overflow:hidden;
   margin:0;
   padding:0;
+  transition: transform 1s ease;
 }
+
 
 /* All slots equal width — no flex change */
 .testimonials .img-slot{
@@ -485,25 +624,32 @@ section.nonstop-resistance .feature-banner span {
 /* All images dark by default */
 .testimonials .img-slot img{
   filter:brightness(0.35);
+  transition: transform 1s ease;
 }
 
 /* Active image: full brightness */
 .testimonials .img-slot.on img{
   filter:brightness(1);
 }
-
+.testimonials .imgs img:hover {
+    transform: scale(1.1);
+}
 /* No extra overlays needed — brightness handles it */
 
 /* ── RIGHT PANEL ── */
 .testimonials .panel{
-  padding:40px 48px 40px 52px;
+   padding: clamp(20px, 2.5vw, 40px) 
+            clamp(20px, 4.5vw, 80px) 
+            clamp(20px, 2.5vw, 40px) 
+            clamp(20px, 4.5vw, 80px);
+  /* padding:40px 80px 40px 80px; */
   display:flex;
   flex-direction:column;
   justify-content:center;
-  /* background:#1c1c1c; */
+  background: #000;
 }
 
-.testimonials .name {
+.testimonials .name{
   font-size:1.1rem;
   font-weight:600;
   color:#ffffff;
@@ -511,7 +657,7 @@ section.nonstop-resistance .feature-banner span {
   margin-bottom:12px;
 }
 
-.testimonials .rule {
+.testimonials .rule{
   width:100%;
   height:1px;
   background:rgba(255,255,255,0.2);
@@ -519,11 +665,12 @@ section.nonstop-resistance .feature-banner span {
 }
 
 .testimonials .quote{
-  font-size:0.82rem;
-  font-weight:300;
+  font-family: 'switzer';
+  font-size:1rem;
+  font-weight:400;
   line-height:1.85;
   color:rgba(255,255,255,0.82);
-  margin-bottom:28px;
+  margin-bottom:22px;
 }
 
 .testimonials .btn-read{
@@ -589,14 +736,26 @@ section.nonstop-resistance .feature-banner span {
   min-width:44px;
   text-align:center;
 }
+
+@media(max-width:720px){
+  .testimonials .slide{
+    grid-template-columns:1fr;
+    grid-template-rows:200px auto;
+  }
+  .testimonials .img-slot{min-height:200px;}
+  /* .testimonials .panel{padding:24px 20px 28px;} */
+}
 /* FAQS */
 .faqs-section {
     /* max-width: 1280px;
     width: 100%; */
     width: min(1280px, 90%);
     margin: 0 auto;
-    background: #121110;
-    padding: 43px 60px 67px 75px;
+    background: #000;
+    padding: clamp(40px, 8vw, 120px)
+             clamp(20px, 4vw, 60px) 
+             clamp(25px, 5vw, 80px) 
+             clamp(30px, 4vw, 75px);
     display: flex;
     justify-content: space-between;
 }
@@ -628,14 +787,15 @@ section.nonstop-resistance .feature-banner span {
 .faqs-section .faqs-intro a {
     text-decoration: none;
     font-family: 'switzer';
-    font-size: 15px;
+    font-size: clamp(12px, 2vw, 16px);
     font-weight: 500;
-    line-height: 24px;
+    line-height: clamp(18px, 2.2vw, 24px);
+    padding: clamp(8px, 1.5vw, 13px) clamp(20px, 3.5vw, 30px);
     text-align: center;
     color: #ffffff;
     background: #9E9680;
     border-radius: 25px;
-    padding: 13px 30px;
+    /* padding: 13px 30px; */
     display: inline-block;
 }
 .faqs-section .faqs {
@@ -656,7 +816,7 @@ section.nonstop-resistance .feature-banner span {
 
     list-style: none;
     position: relative;
-}
+} 
 .faqs-section .faqs details p {
     font-family: 'switzer';
     font-size: 15px;
@@ -687,18 +847,6 @@ section.nonstop-resistance .feature-banner span {
     transform: translateY(-50%);
 }
 
-@media(max-width:768px){
-    .testimonials{
-        width:100%;
-        padding: 0 clamp(20px, 9vw, 65px) 0 clamp(20px, 9vw, 65px);
-    }
-    .testimonials .slide{
-        grid-template-columns:1fr;
-        grid-template-rows:200px auto;
-    }
-  .testimonials .img-slot{min-height:200px;}
-  .testimonials .panel{padding:24px 20px 28px;}
-}
 /* FAQS area */
 /* ************* */
 /*   Athlete Tested and Approved   */
@@ -710,10 +858,11 @@ section.nonstop-resistance .feature-banner span {
 /* ye theak hai ye isko margin k sath adjust kro ma */
 .athlete-tested  h2 {
     font-family: 'switzer';
-    font-size: clamp(28px, 6vw, 48px);
+    font-size: clamp(30px, 6vw, 48px);
     font-weight: 400;
     line-height: clamp(36px, 7vw, 56px);
     margin-bottom: 42px;
+    padding: 0 20px;
     color: #000000;
 
     width: min(970px, 100%);
@@ -750,6 +899,13 @@ section.nonstop-resistance .feature-banner span {
     height: 100%;
     object-fit: cover;
     display: block;
+    image-rendering: pixelated;
+    filter: blur(8px) saturate(130%) contrast(46%);
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+.athlete-tested .athlete-slider-container .card img.card-img:hover {
+    filter: blur(0);
+    transform: scale(1.1);
 }
 /* ************* */
 /*   Featured Products   */
@@ -760,10 +916,11 @@ section.nonstop-resistance .feature-banner span {
 }
 .featured-products h2 {
     font-family: 'switzer';
-    font-size: clamp(35px, 6vw, 54px);
+    font-size: clamp(30px, 6vw, 54px);
     font-weight: 400;
     line-height: clamp(40px, 7vw, 58px);
     margin-bottom: 45px;
+    padding: 0 20px;
     color: #000000;
 
     width: min(800px, 100%);
@@ -847,7 +1004,10 @@ section.nonstop-resistance .feature-banner span {
 }
 .newsletter-content {
     width: 60%;
-    padding:clamp(20px, 3.8vw, 70px) clamp(30px, 10vw, 200px) clamp(20px, 5.5vw, 100px) clamp(30px, 8.5vw, 167px);
+    padding:clamp(20px, 3.8vw, 70px) 
+            clamp(30px, 10vw, 200px) 
+            clamp(20px, 5.5vw, 100px) 
+            clamp(30px, 8.5vw, 167px);
 }
 .newsletter h2 {
     font-family: 'switzer';
@@ -880,7 +1040,7 @@ section.nonstop-resistance .feature-banner span {
     font-weight: 400;
     line-height: clamp(18px, 2.2vw, 24px);
     flex: 1;
-    padding: clamp(14px, 1.8vw, 18px);
+    padding: clamp(9px, 1vw, 18px);
     border: none;
     outline: none;
 }
@@ -978,9 +1138,21 @@ footer .footer-bottom .language-currency select {
 
 /* Tablet + Mobile (Hamburger ON) */
 @media (max-width: 1024px) {
+    .hamburger {
+        display: flex;
+    }
     header nav ul.nav-links {
         display: none;
     }
+    .testimonials .slide {
+        width: 100%;
+    }
+    .newsletter-content {
+     padding: clamp(20px, 3vw, 40px) 
+     clamp(30px, 5vw, 100px) 
+     clamp(20px, 3vw, 40px) 
+     clamp(30px, 5vw, 100px);
+}
 }
 @media (max-width: 767px) {
     header{
@@ -1016,6 +1188,90 @@ footer .footer-bottom .language-currency select {
         margin-top: 20px;
         order: 1;
     }
+    /* ************* */
+    /*   Aion Move With Intention Section   */
+    /* ************* */
+    .aion-move-with-intention .aion-move-blogs {
+        flex-direction: column;
+    }
+    .aion-move-with-intention .aion-move-blogs .blog {
+        width: 100%;
+    }
+    .aion-move-with-intention-container {
+        padding: 0 20px;
+    }
+    /* ************* */
+    /*   Nonstop Resistance Section   */
+    /* ************* */
+    .nonstop-resistance-container {
+        padding: 0 20px;
+    }
+    section.nonstop-resistance .resistance-features {
+        flex-direction: column;
+    }
+    .nonstop-resistance .feature-banner {
+        width: 100%;
+    }
+    /* ************* */
+    /* Testimonials Section */
+    /* ************* */
+    #r1:checked ~ .testimonials .slide-1, 
+    #r2:checked ~ .testimonials .slide-2, 
+    #r3:checked ~ .testimonials .slide-3, 
+    #r4:checked ~ .testimonials .slide-4, 
+    #r5:checked ~ .testimonials .slide-5, 
+    #r6:checked ~ .testimonials .slide-6 {
+        display: flex;
+        flex-direction: column;
+        width: min(1280px, 90%);
+        margin: 0 auto;
+    }
+    .testimonials .slide {
+        width:100%;
+    }
+    .testimonials .panel {
+        padding: clamp(20px, 2.5vw, 40px) 
+                 clamp(20px, 4.5vw, 80px) 
+                 clamp(20px, 2.5vw, 40px) 
+                 clamp(20px, 4.5vw, 80px);
+    }
+    /* ************* */
+    /* FAQ Section */
+    /* ************* */
+    .faqs-section {
+        flex-direction: column;
+    }
+    .faqs-section .faqs-intro,
+    .faqs-section .faqs {
+        width: 100%;
+    }
+    /* ************* */
+    /* simple Section */
+    /* ************* */
+    .simple-banner {
+        height: 233px;
+    }
+    .simple-banner img {
+        height: 100%;
+    }
+    /* ************* */
+    /* Newsletter Section */
+    /* ************* */
+    .newsletter {
+        flex-direction: column;
+    }
+    .newsletter .newsletter-banner {
+        width: 100%;
+        height: 233px;
+    }
+    .newsletter .newsletter-banner img {
+        height: 100%;
+    }
+    .newsletter-content {
+        width: 100%;
+        order: 1;
+    }
+
 }
 @media (max-width: 575px) {
     section.hero {
